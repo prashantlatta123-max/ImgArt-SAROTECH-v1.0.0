@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootEditor"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E0E10">
+
+    <!-- Full-Screen OpenGL ES 3.0 Photo Canvas -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glPhotoCanvas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/bottomDock"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Minimal Open Photo CTA (visible until photo is loaded) -->
+    <TextView
+        android:id="@+id/btnOpenPhoto"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:text="OPEN PHOTO"
+        android:textColor="#0E0E10"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:background="@drawable/bg_pill_dark"
+        android:backgroundTint="#F5A623"
+        app:layout_constraintTop_toTopOf="@id/glPhotoCanvas"
+        app:layout_constraintBottom_toBottomOf="@id/glPhotoCanvas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Subtle Depth Lock Shimmer Line -->
+    <View
+        android:id="@+id/depthShimmerBar"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="#F5A623"
+        android:alpha="0.0"
+        app:layout_constraintTop_toTopOf="@id/glPhotoCanvas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Tap-to-Focus DSLR Reticle -->
+    <View
+        android:id="@+id/focusReticle"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_focus_ring"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Minimal Top Bar (3 Controls: Open/Close, Hold Compare, Export) -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="#990E0E10"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Close or Pick Photo"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/btnBeforeAfter"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="20dp"
+            android:gravity="center"
+            android:text="HOLD : BEFORE / AFTER"
+            android:textColor="#E5E5EA"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:background="@drawable/bg_pill_dark" />
+
+        <ImageButton
+            android:id="@+id/btnExport"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Export"
+            android:src="@android:drawable/ic_menu_save"
+            app:tint="#F5A623" />
+    </LinearLayout>
+
+    <!-- PicsArt-Style Two-Tier Floating Bottom Dock -->
+    <LinearLayout
+        android:id="@+id/bottomDock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#D91A1A1E"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Tier 2: Contextual Sub-Toolbar (Enhance / Filters / Snapseed Params) -->
+        <LinearLayout
+            android:id="@+id/subToolBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvSubToolTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#F5A623"
+                android:textSize="12sp"
+                android:fontFamily="monospace" />
+
+            <SeekBar
+                android:id="@+id/seekSubIntensity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:progressTint="#F5A623"
+                android:thumbTint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Lens Aperture Readout & Physical Tick Slider -->
+        <LinearLayout
+            android:id="@+id/lensControlGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvApertureReadout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="f/1.4  •  50mm"
+                android:textColor="#F5A623"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold" />
+
+            <com.sarotech.imgart.ui.LensRingSliderView
+                android:id="@+id/lensRingSlider"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="4dp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:paddingHorizontal="12dp"
+                android:layout_marginTop="6dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/pill50mm" style="@style/ImgArtPresetPill" android:text="50mm f/1.2" />
+                    <TextView android:id="@+id/pill85mm" style="@style/ImgArtPresetPill" android:text="85mm Portrait" />
+                    <TextView android:id="@+id/pillZeissSwirl" style="@style/ImgArtPresetPill" android:text="ZEISS Swirl" />
+                    <TextView android:id="@+id/pillAnamorphic" style="@style/ImgArtPresetPill" android:text="Anamorphic" />
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Tier 1: Horizontal PicsArt-Style Main Tool Strip -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvToolDock"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
